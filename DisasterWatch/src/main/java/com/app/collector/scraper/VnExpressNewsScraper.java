@@ -18,6 +18,11 @@ public class VnExpressNewsScraper extends AbstractNewsScraper {
 
 	@Override
 	protected String extractTime(Document doc) {
-	    return doc.select("span.date").text();
+		// VnExpress thường để ngày tháng trong span.date hoặc span.time-now hoặc meta tag
+	    String time = doc.select("span.date").text();
+	    if (time.isEmpty()) {
+	        time = doc.select("span.time").text();
+	    }
+	    return time;
 	}
 }

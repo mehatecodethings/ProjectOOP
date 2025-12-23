@@ -55,4 +55,37 @@ public class CsvWriter {
         if (value == null) return "\"\"";
         return "\"" + value.replace("\"", "\"\"") + "\"";
     }
+    
+    public static void writeCleanedPosts(
+            List<main.java.com.app.processor.model.NewsPostCleaned> posts,
+            String outputFilePath
+    ) {
+        java.nio.file.Path path = java.nio.file.Paths.get(outputFilePath);
+        try {
+            java.nio.file.Files.createDirectories(path.getParent());
+            try (java.io.BufferedWriter writer = java.nio.file.Files.newBufferedWriter(
+                    path, java.nio.charset.StandardCharsets.UTF_8)) {
+                
+                // Header (thêm cột Reliability để kiểm tra)
+                writer.write("title,published_time,url,keyword,is_reliable");
+                writer.newLine();
+
+                for (main.java.com.app.processor.model.NewsPostCleaned post : posts) {
+                    writer.write(csv(post.getTitle()));
+                    writer.write(",");
+                    writer.write(csv(String.valueOf(post.getPublishedTime())));
+                    writer.write(",");
+                    writer.write(csv(post.getUrl()));
+                    writer.write(",");
+                    writer.write(csv(post.getKeyword()));
+                    writer.write(",");
+                    writer.write(csv(String.valueOf(post.isReliable())));
+                    writer.newLine();
+                }
+            }
+            System.out.println("CLEANED CSV saved to: " + path.toAbsolutePath());
+        } catch (java.io.IOException e) {
+            throw new RuntimeException("Failed to write Cleaned CSV", e);
+        }
+    }
 }
