@@ -30,17 +30,19 @@ public class CsvWriter {
             )) {
 
                 // Header
-                writer.write("title,published_time,url");
-                writer.newLine();
+            	writer.write("title,published_time,url,content");
+            	writer.newLine();
 
                 // Rows
                 for (NewsPostRaw post : posts) {
-                    writer.write(csv(post.getTitle()));
-                    writer.write(",");
-                    writer.write(csv(String.valueOf(post.getPublishedTime())));
-                    writer.write(",");
-                    writer.write(csv(post.getUrl()));
-                    writer.newLine();
+                	writer.write(csv(post.getTitle()));
+                	writer.write(",");
+                	writer.write(csv(String.valueOf(post.getPublishedTime())));
+                	writer.write(",");
+                	writer.write(csv(post.getUrl()));
+                	writer.write(",");
+                	writer.write(csv(post.getContent()));
+                	writer.newLine();
                 }
             }
 

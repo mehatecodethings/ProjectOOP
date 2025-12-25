@@ -1,6 +1,7 @@
 package main.java.com.app.collector.model;
 
 import java.time.LocalDateTime;
+import java.util.Map;
 
 public class NewsPostRaw {
 
@@ -46,6 +47,5 @@ public class NewsPostRaw {
 	public void setPublishedTime(LocalDateTime publishedTime) {
 		this.publishedTime = publishedTime;
 	}
-
     
 }

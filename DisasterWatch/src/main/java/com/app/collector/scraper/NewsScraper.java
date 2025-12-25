@@ -2,7 +2,7 @@ package main.java.com.app.collector.scraper;
 
 import org.jsoup.nodes.Document;
 
-public class VnExpressNewsScraper extends AbstractNewsScraper {
+public class NewsScraper extends AbstractNewsScraper {
 
 	@Override
 	protected String extractTitle(Document doc) {
