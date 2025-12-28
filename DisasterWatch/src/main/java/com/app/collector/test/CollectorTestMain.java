@@ -82,8 +82,15 @@ public class CollectorTestMain {
         //posts.addAll(thanhnienposts);
         //posts.addAll(tuoitreposts);
 
-        String outputPath = "C:/Users/ADMIN/eclipse-workspace/DisasterWatch/src/main/java/com/app/data/vnexpress_yagi.csv";
+        String rawPath = "C:/Users/ADMIN/eclipse-workspace/DisasterWatch/src/main/java/com/app/data/vnexpress_yagi.csv";
+        CsvWriter.writeNewsPosts(posts, rawPath);
+        
+        main.java.com.app.processor.logic.DamageTypeProcessor damageProcessor = new main.java.com.app.processor.logic.DamageTypeProcessor();
+        List<main.java.com.app.processor.model.NewsPostProcessed> processedPosts = damageProcessor.processAll(vnexpressposts);
+        
+        String processedPath = "C:/Users/ADMIN/eclipse-workspace/DisasterWatch/src/main/java/com/app/data/vnexpress_yagi_DAMAGE_CATEGORIZED.csv";
+        CsvWriter.writeProcessedPosts(processedPosts, processedPath);
 
-        CsvWriter.writeNewsPosts(posts, outputPath);
+        System.out.println("--- HOÀN THÀNH ---");
     }
 }
