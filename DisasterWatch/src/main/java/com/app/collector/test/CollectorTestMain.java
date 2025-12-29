@@ -85,6 +85,7 @@ public class CollectorTestMain {
         String rawPath = "C:/Users/ADMIN/eclipse-workspace/DisasterWatch/src/main/java/com/app/data/vnexpress_yagi.csv";
         CsvWriter.writeNewsPosts(posts, rawPath);
         
+        
         main.java.com.app.processor.logic.DamageTypeProcessor damageProcessor = new main.java.com.app.processor.logic.DamageTypeProcessor();
         List<main.java.com.app.processor.model.NewsPostProcessed> processedPosts = damageProcessor.processAll(vnexpressposts);
         
@@ -92,5 +93,15 @@ public class CollectorTestMain {
         CsvWriter.writeProcessedPosts(processedPosts, processedPath);
 
         System.out.println("--- HOÀN THÀNH ---");
+        
+        
+        main.java.com.app.processor.analyzer.SensationalAnalyzer sensationalAnalyzer = 
+            new main.java.com.app.processor.analyzer.SensationalAnalyzer();
+
+        String sensationalPath = "C:/Users/ADMIN/eclipse-workspace/DisasterWatch/src/main/java/com/app/data/vnexpress_sensational_report.csv";
+
+        CsvWriter.writeSensationalReport(vnexpressposts, sensationalAnalyzer, sensationalPath);
+
+        System.out.println("Sensational Report saved to: " + sensationalPath);
     }
 }

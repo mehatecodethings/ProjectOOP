@@ -86,6 +86,38 @@ public class CsvWriter {
         }
     }
     
+    public static void writeSensationalReport(
+            List<main.java.com.app.collector.model.NewsPostRaw> posts,
+            main.java.com.app.processor.analyzer.SensationalAnalyzer analyzer,
+            String outputFilePath
+    ) {
+        java.nio.file.Path path = java.nio.file.Paths.get(outputFilePath);
+        try {
+            java.nio.file.Files.createDirectories(path.getParent());
+            try (java.io.BufferedWriter writer = java.nio.file.Files.newBufferedWriter(path, java.nio.charset.StandardCharsets.UTF_8)) {
+                
+                writer.write("title,score,label,reasons,url");
+                writer.newLine();
+
+                for (main.java.com.app.collector.model.NewsPostRaw post : posts) {
+                    main.java.com.app.processor.model.SensationalResult result = analyzer.analyze(post);
+                    writer.write(csv(post.getTitle()));
+                    writer.write(",");
+                    writer.write(String.valueOf(result.getScore()));
+                    writer.write(",");
+                    writer.write(result.getLabel());
+                    writer.write(",");
+                    writer.write(csv(result.getReason()));
+                    writer.write(",");
+                    writer.write(csv(post.getUrl()));
+                    writer.newLine();
+                }
+            }
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
     
     private static String csv(String value) {
         if (value == null) return "\"\"";
