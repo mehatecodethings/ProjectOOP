@@ -40,7 +40,7 @@ public class VnExpressCrawler extends BaseSeleniumCollector implements Crawler {
 
             while (currentPage <= maxPages && results.size() < MAX_RESULTS) {
 
-                System.out.println("=== SEARCH PAGE " + currentPage + " ===");
+                //System.out.println("=== SEARCH PAGE " + currentPage + " ===");
 
                 List<String> pageUrls = new ArrayList<>();
 
@@ -61,7 +61,7 @@ public class VnExpressCrawler extends BaseSeleniumCollector implements Crawler {
                     if (results.contains(href)) continue;
 
                     try {
-                        driver.get(href);
+                       /* driver.get(href);
                         waitMs(1500);
 
                         String html = driver.getPageSource();
@@ -76,15 +76,15 @@ public class VnExpressCrawler extends BaseSeleniumCollector implements Crawler {
                         if (!kw.isEmpty()) {
                             String haystack = (title + " " + content).toLowerCase();
                             if (!haystack.contains(kw.toLowerCase())) continue;
-                        }
+                        }*/
 
                         results.add(href);
 
-                        System.out.println("[SCRAPED]");
+                        /*System.out.println("[SCRAPED]");
                         System.out.println("TITLE: " + title);
                         System.out.println("TIME : " + time);
                         System.out.println("LEN  : " + content.length());
-                        System.out.println("CONTENT :" + content);
+                        System.out.println("CONTENT :" + content);*/
 
                     } catch (Exception e) {
                         System.out.println("[SKIP] " + href);

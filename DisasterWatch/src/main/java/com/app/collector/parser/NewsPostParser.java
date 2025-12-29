@@ -1,14 +1,10 @@
 package main.java.com.app.collector.parser;
 
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-
 import main.java.com.app.collector.model.NewsPostRaw;
 
 import java.time.LocalDateTime;
 import java.util.Map;
 
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
